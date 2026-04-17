@@ -1,0 +1,112 @@
+/* ─── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --clr-bg:         #0f1117;
+  --clr-surface:    #1a1d27;
+  --clr-surface2:   #21253a;
+  --clr-border:     #2a2e42;
+  --clr-border2:    #373c56;
+  --clr-text:       #e8eaf0;
+  --clr-muted:      #8892b0;
+  --clr-accent:     #c19b5b;
+  --clr-accent2:    #e0b96a;
+  --clr-green:      #4caf7d;
+  --clr-red:        #e05c5c;
+  --clr-info:       #5b9bd5;
+  --clr-hint:       #f0e080;
+
+  --font-display:   'DM Serif Display', Georgia, serif;
+  --font-ui:        'Inter', system-ui, sans-serif;
+  --font-mono:      'JetBrains Mono', 'Fira Code', monospace;
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+
+  --shadow-card:    0 4px 24px rgba(0,0,0,.45);
+  --shadow-board:   0 12px 48px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.04);
+
+  --board-light:    #f0d9b5;
+  --board-dark:     #b58863;
+  --board-hl-l:     #cdd16a;
+  --board-hl-d:     #aaa238;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-ui);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--clr-border2); border-radius: 99px; }
+
+/* ─── Utility ──────────────────────────────────────────── */
+.sr-only { position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0); }
+
+/* ─── Button base ──────────────────────────────────────── */
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: 1px solid var(--clr-border2);
+  background: transparent;
+  color: var(--clr-text);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+button:hover:not(:disabled)  { background: var(--clr-surface2); border-color: var(--clr-accent); color: var(--clr-accent2); }
+button:active:not(:disabled) { transform: scale(.97); }
+button:disabled { opacity: .38; cursor: not-allowed; }
+
+/* ─── Input base ───────────────────────────────────────── */
+input, textarea, select {
+  font-family: var(--font-ui);
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 11px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .15s;
+}
+input:focus, textarea:focus { border-color: var(--clr-accent); }
+input::placeholder, textarea::placeholder { color: var(--clr-muted); }
+
+/* ─── Card ─────────────────────────────────────────────── */
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* ─── Pulse animation ──────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .4; }
+}
+.pulsing { animation: pulse 1.2s ease-in-out infinite; }
+
+/* ─── Fade-in ──────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn .25s ease forwards; }
+
+/* ─── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  html { font-size: 13px; }
+}
